@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --font-sans: var(--font-geist-sans), Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar matching dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Subtle glowing mesh and card gradients required by the PDF */
+.bg-gradient-mesh {
+  background-image:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(99, 102, 241, 0.05) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(6, 182, 212, 0.05) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(6, 8, 19, 0.5) 100%
+    );
+}
+
+.bg-card-mesh-indigo {
+  background: radial-gradient(
+    circle at top left,
+    rgba(99, 102, 241, 0.1) 0%,
+    transparent 60%
+  );
+}
+
+.bg-card-mesh-cyan {
+  background: radial-gradient(
+    circle at top left,
+    rgba(6, 182, 212, 0.1) 0%,
+    transparent 60%
+  );
+}
+
+.bg-card-mesh-emerald {
+  background: radial-gradient(
+    circle at top left,
+    rgba(16, 185, 129, 0.1) 0%,
+    transparent 60%
+  );
+}
+
+.bg-card-mesh-amber {
+  background: radial-gradient(
+    circle at top left,
+    rgba(245, 158, 11, 0.1) 0%,
+    transparent 60%
+  );
+}
