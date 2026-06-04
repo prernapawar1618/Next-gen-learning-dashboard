@@ -1,12 +1,66 @@
-# Student Learning Dashboard
+# Next-Gen Learning Dashboard
 
-A modern student dashboard with a responsive grid layout, smooth animations, dark theme, and real data from Supabase.
+A modern and responsive learning dashboard built with Next.js, TypeScript, Supabase, Tailwind CSS, and Framer Motion. The application provides a clean student-focused experience with animated course progress tracking, learning activity visualization, and a scalable component architecture.
 
-## Getting Started
+## Live Demo
 
-### 1. Database Setup
+https://next-gen-learning-dashboard-smoky.vercel.app/
 
-Create a table named `courses` in your Supabase PostgreSQL database with the following schema:
+## GitHub Repository
+
+https://github.com/prernapawar1618/Next-gen-learning-dashboard
+
+---
+
+## Features
+
+* Responsive dashboard layout for desktop, tablet, and mobile devices
+* Course progress tracking with animated progress indicators
+* Learning activity heatmap visualization
+* Modern dark-themed UI with gradient accents
+* Smooth page and component animations using Framer Motion
+* Real-time data fetched from Supabase
+* Loading states and optimized user experience
+* Production-ready deployment on Vercel
+
+---
+
+## Tech Stack
+
+* Next.js (App Router)
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+* Supabase
+* Vercel
+
+---
+
+## Project Structure
+
+```text
+app/
+├── components/
+│   ├── ActivityTile.tsx
+│   ├── BentoGrid.tsx
+│   ├── CourseTile.tsx
+│   ├── HeroTile.tsx
+│   └── Sidebar.tsx
+├── lib/
+│   └── supabase.ts
+├── types/
+│   └── index.ts
+├── globals.css
+├── layout.tsx
+├── loading.tsx
+└── page.tsx
+```
+
+---
+
+## Database Setup
+
+Create a table named `courses` in Supabase:
 
 ```sql
 create table courses (
@@ -18,9 +72,7 @@ create table courses (
 );
 ```
 
-### 2. Seed Data
-
-Insert mock rows into the `courses` table:
+### Seed Data
 
 ```sql
 insert into courses (title, progress, icon_name) values
@@ -29,56 +81,78 @@ insert into courses (title, progress, icon_name) values
   ('UI/UX Design Systems', 90, 'Sparkles');
 ```
 
-### 3. Environment Configuration
+---
 
-Create a `.env` or `.env.local` file in the root directory (based on [.env.example](.env.example)):
+## Environment Variables
 
-```bash
+Create a `.env.local` file using the provided `.env.example` template:
+
+```env
 NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-### 4. Running the Development Server
+---
 
-Install dependencies and run:
+## Installation
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
 ```
 
 ---
 
-## How It's Built
+## Implementation Highlights
 
-- **Clean Structure**: The page uses proper HTML elements (`<nav>` for menu, `<main>` for content, `<article>` for cards) instead of messy divs.
-- **Grid Layout**: The dashboard uses a grid that arranges tiles nicely:
-  - Big welcome card at the top
-  - Course cards in the middle
-  - Activity chart below
-- **Works on All Devices**:
-  - Desktop: Full grid with sidebar menu
-  - Tablet: Sidebar shows only icons, 2 columns
-  - Mobile: Single column, hamburger menu
-- **Dark Theme**: Purple and blue colors on dark background for a modern look.
+### Responsive Design
 
----
+* Desktop: Full sidebar navigation and multi-column dashboard layout
+* Tablet: Compact navigation and adaptive grid system
+* Mobile: Optimized single-column experience
 
-## Parts of the App
+### Performance & UX
 
-- **Main page** (`page.tsx`): Loads course data from database and shows the dashboard
-- **Sidebar**: Navigation menu (collapses on smaller screens)
-- **BentoGrid**: Container that animates tiles when the page loads
-- **HeroTile**: Welcome card with your name and streak counter
-- **CourseTile**: Individual course cards with progress bars
-- **ActivityTile**: Chart showing your activity over time
+* Component-based architecture for maintainability
+* Smooth spring-based animations using Framer Motion
+* Semantic HTML structure for accessibility
+* Reusable dashboard components and clean code organization
+
+### Data Integration
+
+* Course data is stored and managed in Supabase
+* Dynamic rendering of course progress and dashboard content
+* Environment-based configuration for secure deployment
 
 ---
 
-## What We Did
+## Deployment
 
-1. **Smooth Animations**: Cards fade in and slide up when the page loads, without causing the page to jump around
-2. **Natural Feel**: Used spring physics so animations feel bouncy and smooth, like real-world physics
-3. **No Wasted Files**: Kept only the necessary components and removed unused code
-4. **Real Data**: Courses are fetched from your Supabase database, not hardcoded
-5. **Works Everywhere**: You can deploy to Vercel and it just works
+This project is deployed on Vercel and can be redeployed automatically through GitHub integration.
+
+```bash
+npm run build
+```
+
+Production build has been verified successfully before deployment.
+
+---
+
+## Author
+
+Prerna Pawar
+
+Frontend Developer | UI/UX Enthusiast | MCA Graduate
